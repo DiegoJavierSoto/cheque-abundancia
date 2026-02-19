@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Bank of the Universe | Abundance Check Editor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eccb13",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#0a0904",
+                        "cosmic-deep": "#12110a",
+                        "cosmic-glow": "#2a2815",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif-title": ["Cinzel", "serif"],
+                        "signature": ["Playfair Display", "serif"]
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        .glass-check {
+            background: rgba(6, 73, 17, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(236, 203, 19, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(50, 158, 95, 0.8);
+        }
+        .cosmic-bg {
+            background: radial-gradient(circle at top right, #1e1c0e, #3a3391 60%);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(to right, #eccb13, #fdf6d4, #eccb13);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        input::placeholder {
+            color: rgba(236, 203, 19, 0.3);
+        }
+        /* Estilos de Impresión */
+        @media print {
+            body { background: white !important; }
+            header, footer, .fixed, .action-bar, .title-section { display: none !important; }
+            main { padding: 0 !important; margin: 0 !important; }
+            .glass-check {
+                background: white !important;
+                border: 2px solid #000 !important;
+                color: black !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                position: absolute; top: 0; left: 0; width: 100%;
+            }
+            .text-white, input { color: black !important; }
+            .text-primary { color: #856404 !important; }
+            input { border-bottom: 1px solid #000 !important; }
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/30 min-h-screen overflow-x-hidden">
+
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-1 h-1 bg-white rounded-full opacity-20 blur-sm"></div>
+    <div class="absolute top-1/2 left-3/4 w-1 h-1 bg-primary rounded-full opacity-10 blur-sm"></div>
+    <div class="absolute top-3/4 left-1/3 w-1.5 h-1.5 bg-white rounded-full opacity-15 blur-sm"></div>
+</div>
+
+<div class="relative z-10 flex flex-col min-h-screen">
+    <header class="flex items-center justify-between px-8 py-6 border-b border-primary/10 bg-background-dark/50 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="text-primary"><span class="material-symbols-outlined text-3xl">auto_awesome</span></div>
+            <h1 data-key="bank-name" class="font-serif-title text-xl tracking-widest gold-gradient-text font-bold uppercase">Bank of the Universe</h1>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <div class="flex items-center bg-primary/10 rounded-full p-1 border border-primary/20">
+                <button onclick="setLanguage('en')" id="btn-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all">EN</button>
+                <button onclick="setLanguage('es')" id="btn-es" class="px-3 py-1 rounded-full text-xs font-bold transition-all">ES</button>
+            </div>
+            <div class="w-10 h-10 rounded-full border border-primary/50 overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Diego" alt="Avatar"/>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center justify-center p-6 md:p-12 cosmic-bg">
+        <div class="w-full max-w-5xl">
+            <!-- <div class="title-section text-center mb-12 space-y-2">
+                <h2 data-key="title" class="text-4xl md:text-5xl font-extrabold tracking-tight dark:text-white">Abundance Check Editor</h2>
+                <p data-key="subtitle" class="text-slate-400 max-w-lg mx-auto italic">"Ask and it shall be given; believe and you shall receive."</p>
+            </div> -->
+            <div class="title-section text-center mb-12 space-y-4">
+    <h2 data-key="title" class="font-serif-title text-3xl md:text-5xl font-medium tracking-[0.2em] gold-gradient-text uppercase">
+        Abundance Check Editor
+    </h2>
+    
+    <p data-key="subtitle" class="font-signature text-xl md:text-2xl text-primary/70 max-w-2xl mx-auto italic tracking-wide">
+        "Ask and it shall be given; believe and you shall receive."
+    </p>
+    
+    <div class="w-24 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mt-4"></div>
+</div>
+
+            <div id="abundance-check" class="glass-check rounded-xl p-8 md:p-12 relative overflow-hidden border-t-4 border-primary shadow-2xl">
+                <div class="relative z-10 space-y-10">
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                        <div class="space-y-1">
+                            <h3 data-key="bank-name" class="font-serif-title text-2xl text-primary font-bold uppercase">Bank of the Universe</h3>
+                            <p data-key="branch" class="text-xs uppercase tracking-[0.3em] text-primary/60">Infinite Abundance Branch</p>
+                        </div>
+                        <div class="text-right flex flex-col items-end gap-2">
+                            <div class="flex items-center gap-2 text-primary/80 border-b border-primary/20 pb-1">
+                                <span class="text-xs uppercase font-bold">No.</span>
+                                <span class="font-mono text-lg tracking-widest">888-777-111-VIBE</span>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span data-key="label-date" class="text-[10px] uppercase text-primary/40 font-bold tracking-widest">Date of Fulfillment</span>
+                                <input data-key="ph-date" class="bg-transparent border-0 border-b border-primary/20 focus:ring-0 focus:border-primary text-primary text-xl font-medium p-0 w-48 text-right transition-all" placeholder="The Eternal Now" type="text"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+                        <div class="md:col-span-8 space-y-1">
+                            <span data-key="label-payee" class="text-[10px] uppercase text-primary/40 font-bold tracking-widest">Pay to the Order of</span>
+                            <input data-key="ph-payee" class="w-full bg-transparent border-0 border-b-2 border-primary/20 focus:border-primary focus:ring-0 text-2xl md:text-3xl font-display font-bold py-2 px-0 text-white transition-all" placeholder="Enter your divine name" type="text"/>
+                        </div>
+                        <div class="md:col-span-4 relative">
+                            <div class="absolute left-0 bottom-2 text-3xl font-serif-title text-primary">$</div>
+                            <input id="amount-num" class="w-full bg-primary/5 border-2 border-primary/30 rounded-lg focus:border-primary focus:ring-0 text-3xl font-mono font-bold py-4 pl-8 pr-4 text-primary transition-all text-right shadow-inner" placeholder="0.00" type="text"/>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <span data-key="label-words" class="text-[10px] uppercase text-primary/40 font-bold tracking-widest">Amount in Words</span>
+                        <div class="relative">
+                            <input id="amount-words" data-key="ph-words" class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-xl font-medium italic py-2 px-0 text-slate-300 transition-all" placeholder="Infinite prosperity and joy..." type="text"/>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-4">
+                        <div class="space-y-1">
+                            <span data-key="label-memo" class="text-[10px] uppercase text-primary/40 font-bold tracking-widest">For / Intention</span>
+                            <input data-key="ph-memo" class="w-full bg-transparent border-0 border-b border-primary/20 focus:border-primary focus:ring-0 text-lg py-2 px-0 text-slate-300 transition-all" placeholder="Specific goal" type="text"/>
+                        </div>
+                        <div class="space-y-1 relative group">
+                            <span data-key="label-sig" class="text-[10px] uppercase text-primary/40 font-bold tracking-widest">Authorized Signature</span>
+                            <div class="relative border-b-2 border-primary/40 h-16 flex items-end pb-2">
+                                <input data-key="ph-sig" class="w-full bg-transparent border-0 focus:ring-0 font-signature text-3xl md:text-4xl text-primary/90 italic p-0" placeholder="Sign here" type="text"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-bar mt-12 flex flex-wrap justify-center gap-6">
+                <button onclick="window.print()" class="flex items-center gap-3 px-8 py-4 bg-primary rounded-xl text-background-dark font-black uppercase tracking-widest hover:scale-105 transition-all">
+                    <span class="material-symbols-outlined">print</span>
+                    <span data-key="btn-print">Print Ritual</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-8 border-t border-primary/10 text-center bg-background-dark/80 backdrop-blur-sm">
+        <p class="text-[10px] text-slate-500 uppercase tracking-[0.4em]">© Galactic Era 2026 • Not legal tender • Valid in all 11 Dimensions</p>
+    </footer>
+</div>
+
+<script>
+    const translations = {
+        en: {
+            "bank-name": "Bank of the Universe",
+            "branch": "Infinite Abundance Branch",
+            "title": "Abundance Check Editor",
+            "subtitle": '"Ask and it shall be given; believe and you shall receive."',
+            "label-date": "Date of Fulfillment",
+            "ph-date": "The Eternal Now",
+            "label-payee": "Pay to the Order of",
+            "ph-payee": "Enter your divine name",
+            "label-words": "Amount in Words",
+            "ph-words": "Infinite prosperity and joy...",
+            "label-memo": "For / Intention",
+            "ph-memo": "Specific goal or manifestation",
+            "label-sig": "Authorized Signature",
+            "ph-sig": "Sign with intention",
+            "btn-print": "Print Ritual"
+        },
+        es: {
+            "bank-name": "Banco del Universo",
+            "branch": "Sucursal de Abundancia Infinita",
+            "title": "Editor de Cheque de Abundancia",
+            "subtitle": '"Pide y se te dará; cree y recibirás."',
+            "label-date": "Fecha de Realización",
+            "ph-date": "El Eterno Ahora",
+            "label-payee": "Páguese a la orden de",
+            "ph-payee": "Ingresa tu nombre divino",
+            "label-words": "Cantidad en letras",
+            "ph-words": "Prosperidad y alegría infinita...",
+            "label-memo": "Para / Intención",
+            "ph-memo": "Meta específica o manifestación",
+            "label-sig": "Firma Autorizada",
+            "ph-sig": "Firma con intención",
+            "btn-print": "Imprimir Ritual"
+        }
+    };
+
+    function setLanguage(lang) {
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            const text = translations[lang][key];
+            if (el.tagName === 'INPUT') {
+                el.placeholder = text;
+            } else {
+                el.innerText = text;
+            }
+        });
+
+        // Update Button UI
+        document.getElementById('btn-en').className = lang === 'en' ? 'px-3 py-1 rounded-full text-xs font-bold bg-primary text-background-dark' : 'px-3 py-1 rounded-full text-xs font-bold text-primary hover:bg-primary/10';
+        document.getElementById('btn-es').className = lang === 'es' ? 'px-3 py-1 rounded-full text-xs font-bold bg-primary text-background-dark' : 'px-3 py-1 rounded-full text-xs font-bold text-primary hover:bg-primary/10';
+        
+        localStorage.setItem('pref-lang', lang);
+    }
+
+    // Auto-convert amount to words (Simple feedback)
+    document.getElementById('amount-num').addEventListener('input', (e) => {
+        const val = e.target.value;
+        const display = document.getElementById('amount-words');
+        const lang = localStorage.getItem('pref-lang') || 'en';
+        if(val) {
+            display.value = lang === 'es' ? `La cantidad de ${val} bendiciones` : `The amount of ${val} blessings`;
+        }
+    });
+
+    // Initialize
+    const savedLang = localStorage.getItem('pref-lang') || 'en';
+    setLanguage(savedLang);
+</script>
+</body>
+</html>
